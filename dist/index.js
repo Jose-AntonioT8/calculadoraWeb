@@ -8,6 +8,7 @@ window.addEventListener('DOMContentLoaded', () => {
     let operador = '';
     let valorAnterior = '';
     let resultadoMostrado = false;
+    let memoria = "";
     let operandos = ["+", "-", "*", "/", "%", "^2", "log10", "sqrt", "sen", "cos", "tang", "potenc", "arcosen", "arcocos", "arcotang", "log2", "negativo", "trunc", "round"];
     botones.forEach(btn => {
         fromEvent(btn, 'click').pipe(map(() => {
@@ -144,6 +145,12 @@ window.addEventListener('DOMContentLoaded', () => {
                 operador = '';
                 resultadoMostrado = false;
                 display.textContent = '0';
+            }
+            else if (valor === 'mr') {
+                memoria = valorActual;
+            }
+            else if (valor === 'm') {
+                display.textContent = memoria;
             }
         });
     });
