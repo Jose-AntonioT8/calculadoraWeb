@@ -1,6 +1,7 @@
-window.addEventListener('DOMContentLoaded', () => {
-  const { fromEvent } = window.rxjs;
-  const { map } = window.rxjs.operators;
+
+const { fromEvent } = (window as any).rxjs;
+const { map } = (window as any).rxjs.operators;window.addEventListener('DOMContentLoaded', () => {
+  
   const display = document.getElementById('display') as HTMLDivElement;
   const botones = document.querySelectorAll('.btn');
   let valorActual = '';
@@ -91,6 +92,19 @@ let operandos = ["+", "-", "*", "/", "%", "^2", "log10", "sqrt", "sen", "cos", "
           valorAnterior = '';
           operador = '';
           resultadoMostrado = true;
+
+          interval().subscribe((value)=>{
+            let segundos = Math.round((Date.now()/1000));
+            let minutos = segundos / 60;
+            let horas = minutos / 60
+            segundos 
+            let horaString:string = `${horas}:${minutos}:${segundos}`;
+            let element = document.getElementById('reloj');
+            if( element)
+              element.innerHTML = `
+            ${horaString}`;
+            
+          });
         }
       } else if (valor === 'C') {
         valorActual = '';

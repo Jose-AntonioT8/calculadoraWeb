@@ -59,3 +59,11 @@ body {
   background: #43a047;
   color: #fff;
 }
+
+.reloj{
+  height: 10px;
+  width: 20px;
+  background-color: white;
+  margin-bottom: 10px;
+  margin-inline: 45%;
+}
